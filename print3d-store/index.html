@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrintForge — Premium 3D Printing Services</title>
+  <meta name="description" content="Custom 3D printing services, premium filaments, tools and parts. From concept to creation." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- GSAP for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="css/globals.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo" data-nav>
+        <div class="logo-icon">
+          <i data-lucide="box"></i>
+        </div>
+        <span>PrintForge</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active" data-nav>Home</a>
+        <a href="#shop" class="nav-link" data-nav>Shop</a>
+        <a href="#custom" class="nav-link" data-nav>Custom Print</a>
+        <a href="#designs" class="nav-link" data-nav>Designs</a>
+        <a href="#tools" class="nav-link" data-nav>Tools</a>
+        <a href="#parts" class="nav-link" data-nav>Parts</a>
+        <a href="#calculator" class="nav-link" data-nav>Calculator</a>
+        <a href="#track" class="nav-link" data-nav>Track</a>
+        <a href="#blog" class="nav-link" data-nav>Blog</a>
+        <a href="#account" class="nav-link user-only" data-nav style="display: none;">Account</a>
+        <a href="#orders" class="nav-link user-only" data-nav style="display: none;">Orders</a>
+        <a href="#saved" class="nav-link user-only" data-nav style="display: none;">Saved</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="user-menu" id="userMenu">
+          <button class="user-btn" id="userBtn">
+            <i data-lucide="user"></i>
+            <span id="userName">Sign In</span>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="dropdown-content" id="dropdownContent">
+              <button class="dropdown-item" id="loginBtn">
+                <i data-lucide="log-in"></i> Sign In
+              </button>
+              <button class="dropdown-item" id="registerBtn">
+                <i data-lucide="user-plus"></i> Create Account
+              </button>
+            </div>
+          </div>
+        </div>
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a href="#custom" class="btn btn-primary btn-sm" data-nav>
+          <i data-lucide="upload"></i>
+          Get Quote
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-content">
+      <a href="#home" class="mobile-nav-link" data-nav>Home</a>
+      <a href="#shop" class="mobile-nav-link" data-nav>Shop</a>
+      <a href="#custom" class="mobile-nav-link" data-nav>Custom Print</a>
+      <a href="#designs" class="mobile-nav-link" data-nav>Designs</a>
+      <a href="#tools" class="mobile-nav-link" data-nav>Tools</a>
+      <a href="#parts" class="mobile-nav-link" data-nav>Parts</a>
+      <a href="#calculator" class="mobile-nav-link" data-nav>Calculator</a>
+      <a href="#track" class="mobile-nav-link" data-nav>Track</a>
+      <a href="#blog" class="mobile-nav-link" data-nav>Blog</a>
+      <a href="#custom" class="btn btn-primary" data-nav>Get Quote</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+    <!-- Pages will be injected here -->
+  </main>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3><i data-lucide="shopping-cart"></i> Your Cart</h3>
+      <button class="cart-close" id="cartClose">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn">
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cartOverlay"></div>
+
+  <!-- Page Sections -->
+  <!-- Home Page -->
+  <section class="page active" id="home" data-page>
+    <!-- Hero -->
+    <div class="hero">
+      <canvas id="heroCanvas"></canvas>
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="text-gradient">Transform</span> Your Ideas
+          <br />Into <span class="text-gradient">Reality</span>
+        </h1>
+        <p class="hero-subtitle">
+          Premium 3D printing services with cutting-edge technology.
+          From custom designs to industrial prototyping.
+        </p>
+        <div class="hero-actions">
+          <a href="#custom" class="btn btn-primary btn-lg" data-nav>
+            <i data-lucide="zap"></i>
+            Start Your Project
+          </a>
+          <a href="#shop" class="btn btn-secondary btn-lg" data-nav>
+            <i data-lucide="shopping-bag"></i>
+            Browse Shop
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-value" data-count="5000">0</span>+
+            <span class="stat-label">Prints Completed</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="50">0</span>+
+            <span class="stat-label">Materials Available</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value" data-count="99">0</span>%
+            <span class="stat-label">Satisfaction Rate</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll">
+        <i data-lucide="chevron-down"></i>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section categories-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">What We <span class="text-gradient">Offer</span></h2>
+          <p class="section-subtitle">Everything you need for your 3D printing journey</p>
+        </div>
+        <div class="categories-grid">
+          <a href="#shop" class="category-card" data-nav data-tilt>
+            <div class="category-icon">
+              <i data-lucide="package"></i>
+            </div>
+            <h3>Retail Shop</h3>
+            <p>Premium filaments, resins, and accessories</p>
+            <span class="category-arrow"><i data-lucide="arrow-right"></i></span>
+          </a>
+          <a href="#custom" class="category-card" data-nav data-tilt>
+            <div class="category-icon">
+              <i data-lucide="wand-2"></i>
+            </div>
+            <h3>Custom Printing</h3>
+            <p>Upload your design, get a instant quote</p>
+            <span class="category-arrow"><i data-lucide="arrow-right"></i></span>
+          </a>
+          <a href="#tools" class="category-card" data-nav data-tilt>
+            <div class="category-icon">
+              <i data-lucide="wrench"></i>
+            </div>
+            <h3>Tools & Equipment</h3>
+            <p>Maintenance kits, upgrades, and more</p>
+            <span class="category-arrow"><i data-lucide="arrow-right"></i></span>
+          </a>
+          <a href="#parts" class="category-card" data-nav data-tilt>
+            <div class="category-icon">
+              <i data-lucide="cog"></i>
+            </div>
+            <h3>Missing Parts</h3>
+            <p>Find replacement parts for any printer</p>
+            <span class="category-arrow"><i data-lucide="arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="section products-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Featured <span class="text-gradient">Products</span></h2>
+          <a href="#shop" class="btn btn-secondary" data-nav>View All <i data-lucide="arrow-right"></i></a>
+        </div>
+        <div class="products-grid" id="featuredProducts"></div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <div class="section how-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">How It <span class="text-gradient">Works</span></h2>
+          <p class="section-subtitle">From idea to printed reality in 4 simple steps</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon"><i data-lucide="upload-cloud"></i></div>
+            <h3>Upload Design</h3>
+            <p>Upload your STL, OBJ, or 3MF file. Our system analyzes it instantly.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon"><i data-lucide="sliders"></i></div>
+            <h3>Choose Materials</h3>
+            <p>Select from 50+ materials including PLA, PETG, ABS, and specialty resins.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon"><i data-lucide="eye"></i></div>
+            <h3>Preview & Confirm</h3>
+            <p>Review print time, material usage, and cost. Confirm your order.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-number">04</div>
+            <div class="step-icon"><i data-lucide="package-check"></i></div>
+            <h3>Receive & Enjoy</h3>
+            <p>Your print ships in 24-72 hours with tracking and quality guarantee.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="section testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">What Our <span class="text-gradient">Clients</span> Say</h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <p>"PrintForge brought my architectural model to life. The detail and finish were absolutely stunning. Will definitely order again!"</p>
+            <div class="testimonial-author">
+              <strong>Sarah Chen</strong>
+              <span>Architect, Design Studio</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <p>"We needed 500 custom parts for our product launch. PrintForge delivered on time, under budget, and with impeccable quality."</p>
+            <div class="testimonial-author">
+              <strong>Marcus Johnson</strong>
+              <span>CEO, TechStart Inc.</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <p>"The missing part for my vintage printer was nowhere to be found. PrintForge reverse-engineered and printed a perfect replacement!"</p>
+            <div class="testimonial-author">
+              <strong>Elena Rodriguez</strong>
+              <span>Hobbyist & Maker</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="section cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Ready to Bring Your Ideas to Life?</h2>
+          <p>Get a free quote for your custom print project in minutes.</p>
+          <a href="#custom" class="btn btn-primary btn-lg" data-nav>
+            <i data-lucide="file-text"></i>
+            Get Free Quote
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Page -->
+  <section class="page" id="shop" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Retail <span class="text-gradient">Shop</span></h1>
+        <p>Premium materials and accessories for all your 3D printing needs</p>
+      </div>
+    </div>
+    <div class="shop-layout">
+      <aside class="shop-filters">
+        <div class="filter-group">
+          <h4><i data-lucide="filter"></i> Categories</h4>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="category" value="filaments" checked />
+            <span>Filaments</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="category" value="resins" checked />
+            <span>Resins</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="category" value="accessories" checked />
+            <span>Accessories</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="category" value="printers" checked />
+            <span>Printers</span>
+          </label>
+        </div>
+        <div class="filter-group">
+          <h4><i data-lucide="palette"></i> Material</h4>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="material" value="pla" />
+            <span>PLA</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="material" value="petg" />
+            <span>PETG</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="material" value="abs" />
+            <span>ABS</span>
+          </label>
+          <label class="filter-checkbox">
+            <input type="checkbox" name="material" value="resin" />
+            <span>UV Resin</span>
+          </label>
+        </div>
+        <div class="filter-group">
+          <h4><i data-lucide="dollar-sign"></i> Price Range</h4>
+          <div class="price-range">
+            <input type="range" id="priceRange" min="0" max="500" value="500" />
+            <span class="price-value">Up to $<span id="priceValue">500</span></span>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-full" id="resetFilters">
+          <i data-lucide="rotate-ccw"></i> Reset Filters
+        </button>
+      </aside>
+      <div class="shop-content">
+        <div class="shop-toolbar">
+          <span class="results-count"><span id="productCount">0</span> products</span>
+          <select class="shop-sort" id="shopSort">
+            <option value="featured">Featured</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name">Name A-Z</option>
+          </select>
+        </div>
+        <div class="products-grid" id="shopProducts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom Print Page -->
+  <section class="page" id="custom" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Custom <span class="text-gradient">Printing</span></h1>
+        <p>Upload your design and get an instant quote</p>
+      </div>
+    </div>
+    <div class="custom-layout">
+      <div class="custom-wizard">
+        <!-- Step 1: Upload -->
+        <div class="wizard-step active" data-step="1">
+          <div class="step-header">
+            <span class="step-indicator active">1</span>
+            <h3>Upload Your Design</h3>
+          </div>
+          <div class="upload-zone" id="uploadZone">
+            <input type="file" id="fileInput" accept=".stl,.obj,.3mf,.step,.step" hidden />
+            <div class="upload-content">
+              <div class="upload-icon">
+                <i data-lucide="upload-cloud"></i>
+              </div>
+              <h4>Drag & Drop your file here</h4>
+              <p>or click to browse</p>
+              <span class="upload-formats">Supports STL, OBJ, 3MF, STEP</span>
+            </div>
+            <div class="upload-preview" id="uploadPreview" hidden>
+              <i data-lucide="file-check"></i>
+              <span id="fileName">model.stl</span>
+              <button class="btn btn-sm" id="removeFile">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Materials -->
+        <div class="wizard-step" data-step="2">
+          <div class="step-header">
+            <span class="step-indicator">2</span>
+            <h3>Select Material</h3>
+          </div>
+          <div class="material-grid">
+            <label class="material-card">
+              <input type="radio" name="material" value="pla" checked />
+              <div class="material-info">
+                <span class="material-name">PLA</span>
+                <span class="material-desc">Easy to print, biodegradable</span>
+                <span class="material-price">From $15</span>
+              </div>
+            </label>
+            <label class="material-card">
+              <input type="radio" name="material" value="petg" />
+              <div class="material-info">
+                <span class="material-name">PETG</span>
+                <span class="material-desc">Durable, water resistant</span>
+                <span class="material-price">From $20</span>
+              </div>
+            </label>
+            <label class="material-card">
+              <input type="radio" name="material" value="abs" />
+              <div class="material-info">
+                <span class="material-name">ABS</span>
+                <span class="material-desc">High heat resistance</span>
+                <span class="material-price">From $18</span>
+              </div>
+            </label>
+            <label class="material-card">
+              <input type="radio" name="material" value="resin" />
+              <div class="material-info">
+                <span class="material-name">UV Resin</span>
+                <span class="material-desc">High detail, smooth finish</span>
+                <span class="material-price">From $35</span>
+              </div>
+            </label>
+            <label class="material-card">
+              <input type="radio" name="material" value="nylon" />
+              <div class="material-info">
+                <span class="material-name">Nylon</span>
+                <span class="material-desc">Flexible, strong</span>
+                <span class="material-price">From $30</span>
+              </div>
+            </label>
+            <label class="material-card">
+              <input type="radio" name="material" value="tpu" />
+              <div class="material-info">
+                <span class="material-name">TPU</span>
+                <span class="material-desc">Flexible, rubber-like</span>
+                <span class="material-price">From $25</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 3: Quantity & Finishing -->
+        <div class="wizard-step" data-step="3">
+          <div class="step-header">
+            <span class="step-indicator">3</span>
+            <h3>Quantity & Finishing</h3>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label><i data-lucide="hash"></i> Quantity</label>
+              <input type="number" id="printQuantity" min="1" value="1" />
+            </div>
+            <div class="form-group">
+              <label><i data-lucide="layers"></i> Infill Density</label>
+              <select id="infillDensity">
+                <option value="20">20% - Light</option>
+                <option value="40" selected>40% - Standard</option>
+                <option value="60">60% - Strong</option>
+                <option value="100">100% - Solid</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><i data-lucide="paintbrush"></i> Finishing</label>
+              <select id="finishing">
+                <option value="none">No Finishing</option>
+                <option value="sanding">Sanding & Polishing (+$10)</option>
+                <option value="painting">Painting Service (+$25)</option>
+                <option value="plating">Metal Plating (+$50)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label><i data-lucide="ruler"></i> Layer Height</label>
+              <select id="layerHeight">
+                <option value="0.2">0.2mm - Standard</option>
+                <option value="0.1">0.1mm - High Detail</option>
+                <option value="0.05">0.05mm - Ultra Detail</option>
+                <option value="0.3">0.3mm - Fast Print</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Quote -->
+        <div class="wizard-step" data-step="4">
+          <div class="step-header">
+            <span class="step-indicator">4</span>
+            <h3>Your Quote</h3>
+          </div>
+          <div class="quote-summary">
+            <div class="quote-item">
+              <span>Estimated Print Time</span>
+              <strong id="estTime">4-6 hours</strong>
+            </div>
+            <div class="quote-item">
+              <span>Material Required</span>
+              <strong id="estMaterial">~50g</strong>
+            </div>
+            <div class="quote-item">
+              <span>Material Cost</span>
+              <strong id="materialCost">$15.00</strong>
+            </div>
+            <div class="quote-item">
+              <span>Service Fee</span>
+              <strong id="serviceFee">$10.00</strong>
+            </div>
+            <div class="quote-item total">
+              <span>Total Estimate</span>
+              <strong id="totalEstimate">$25.00</strong>
+            </div>
+          </div>
+          <p class="quote-note">
+            <i data-lucide="info"></i>
+            This is an estimate. Final price confirmed after file review.
+          </p>
+          <div class="form-group">
+            <label><i data-lucide="mail"></i> Email for Quote</label>
+            <input type="email" id="quoteEmail" placeholder="you@example.com" />
+          </div>
+          <button class="btn btn-primary btn-lg btn-full" id="submitQuote">
+            <i data-lucide="send"></i> Submit Quote Request
+          </button>
+        </div>
+
+        <!-- Wizard Navigation -->
+        <div class="wizard-nav">
+          <button class="btn btn-secondary" id="wizardPrev" hidden>
+            <i data-lucide="arrow-left"></i> Previous
+          </button>
+          <button class="btn btn-primary" id="wizardNext">
+            Next <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Preview Panel -->
+      <div class="custom-preview">
+        <div class="preview-box">
+          <canvas id="previewCanvas"></canvas>
+          <div class="preview-placeholder" id="previewPlaceholder">
+            <i data-lucide="box"></i>
+            <span>3D Preview</span>
+          </div>
+        </div>
+        <div class="preview-info">
+          <h4>File Analysis</h4>
+          <div class="preview-stats" id="previewStats">
+            <div class="preview-stat">
+              <span class="label">Dimensions</span>
+              <span class="value" id="modelDimensions">--</span>
+            </div>
+            <div class="preview-stat">
+              <span class="label">Volume</span>
+              <span class="value" id="modelVolume">--</span>
+            </div>
+            <div class="preview-stat">
+              <span class="label">Triangles</span>
+              <span class="value" id="modelTriangles">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Page -->
+  <section class="page" id="tools" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Tools & <span class="text-gradient">Equipment</span></h1>
+        <p>Everything you need to maintain and upgrade your 3D printer</p>
+      </div>
+    </div>
+    <div class="tools-layout">
+      <div class="tools-tabs">
+        <button class="tool-tab active" data-tab="maintenance">
+          <i data-lucide="wrench"></i> Maintenance
+        </button>
+        <button class="tool-tab" data-tab="upgrades">
+          <i data-lucide="rocket"></i> Upgrades
+        </button>
+        <button class="tool-tab" data-tab="calibration">
+          <i data-lucide="target"></i> Calibration
+        </button>
+        <button class="tool-tab" data-tab="safety">
+          <i data-lucide="shield"></i> Safety
+        </button>
+      </div>
+      <div class="tools-content">
+        <div class="products-grid" id="toolsProducts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Missing Parts Page -->
+  <section class="page" id="parts" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Missing <span class="text-gradient">Parts</span></h1>
+        <p>Find replacement parts for any 3D printer model</p>
+      </div>
+    </div>
+    <div class="parts-layout">
+      <div class="parts-search">
+        <div class="search-box">
+          <i data-lucide="search"></i>
+          <input type="text" id="partsSearch" placeholder="Search parts (e.g., 'nozzle', 'bed', 'belt')..." />
+        </div>
+        <div class="printer-select">
+          <label><i data-lucide="printer"></i> Select Your Printer:</label>
+          <select id="printerSelect">
+            <option value="">All Printers</option>
+            <option value="prusa">Prusa i3 MK3S+</option>
+            <option value="ender">Creality Ender 3</option>
+            <option value="voron">Voron 2.4</option>
+            <option value="bambulab">Bambu Lab X1</option>
+            <option value="flashforge">FlashForge Creator</option>
+            <option value="other">Other / Unknown</option>
+          </select>
+        </div>
+      </div>
+      <div class="parts-grid" id="partsGrid"></div>
+      <div class="parts-cta">
+        <div class="cta-card">
+          <i data-lucide="help-circle"></i>
+          <h3>Can't find your part?</h3>
+          <p>We can reverse-engineer and manufacture custom parts for any printer.</p>
+          <button class="btn btn-primary" id="requestPartBtn">
+            <i data-lucide="message-square"></i> Request Custom Part
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Request Modal -->
+    <div class="modal" id="requestModal">
+      <div class="modal-content">
+        <button class="modal-close" id="modalClose"><i data-lucide="x"></i></button>
+        <h2>Request a Custom Part</h2>
+        <form id="partRequestForm">
+          <div class="form-group">
+            <label>Part Name / Description</label>
+            <input type="text" required placeholder="e.g., Replacement cooling fan" />
+          </div>
+          <div class="form-group">
+            <label>Printer Model</label>
+            <input type="text" placeholder="e.g., Prusa i3 MK3S+" />
+          </div>
+          <div class="form-group">
+            <label>Part Photo (optional)</label>
+            <input type="file" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label>Additional Details</label>
+            <textarea rows="4" placeholder="Describe the part, its dimensions, material requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i data-lucide="send"></i> Submit Request
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkout Page -->
+  <section class="page" id="checkout" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Checkout</h1>
+      </div>
+    </div>
+    <div class="checkout-layout">
+      <div class="checkout-form">
+        <div class="checkout-section">
+          <h3><i data-lucide="user"></i> Contact Information</h3>
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="firstName" required />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lastName" required />
+            </div>
+            <div class="form-group full-width">
+              <label>Email</label>
+              <input type="email" id="checkoutEmail" required />
+            </div>
+            <div class="form-group full-width">
+              <label>Phone</label>
+              <input type="tel" id="checkoutPhone" />
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-section">
+          <h3><i data-lucide="map-pin"></i> Shipping Address</h3>
+          <div class="form-grid-2">
+            <div class="form-group full-width">
+              <label>Street Address</label>
+              <input type="text" id="address" required />
+            </div>
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" id="city" required />
+            </div>
+            <div class="form-group">
+              <label>State / Province</label>
+              <input type="text" id="state" required />
+            </div>
+            <div class="form-group">
+              <label>ZIP / Postal Code</label>
+              <input type="text" id="zip" required />
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <select id="country">
+                <option value="US">United States</option>
+                <option value="CA">Canada</option>
+                <option value="UK">United Kingdom</option>
+                <option value="AU">Australia</option>
+                <option value="DE">Germany</option>
+                <option value="FR">France</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-section">
+          <h3><i data-lucide="credit-card"></i> Payment</h3>
+          <div class="payment-methods">
+            <label class="payment-card selected">
+              <input type="radio" name="payment" value="card" checked />
+              <i data-lucide="credit-card"></i>
+              <span>Credit / Debit Card</span>
+            </label>
+            <label class="payment-card">
+              <input type="radio" name="payment" value="paypal" />
+              <i data-lucide="circle-dollar-sign"></i>
+              <span>PayPal</span>
+            </label>
+          </div>
+          <div class="card-fields">
+            <div class="form-group full-width">
+              <label>Card Number</label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" />
+            </div>
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="text" id="cardExpiry" placeholder="MM/YY" />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cardCvv" placeholder="123" />
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-full" id="placeOrder">
+          <i data-lucide="lock"></i> Place Order
+        </button>
+      </div>
+
+      <div class="checkout-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-items" id="summaryItems"></div>
+        <div class="summary-totals">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summarySubtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span id="summaryShipping">$5.99</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax</span>
+            <span id="summaryTax">$0.00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="summaryTotal">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+      <div class="modal-content success-content">
+        <div class="success-animation">
+          <div class="success-icon">
+            <i data-lucide="check-circle"></i>
+          </div>
+          <div class="print-animation">
+            <div class="print-layer"></div>
+          </div>
+        </div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order #<span id="orderNumber">PF-2024-0001</span> has been confirmed.</p>
+        <p class="success-note">You'll receive a confirmation email shortly with tracking information.</p>
+        <a href="#home" class="btn btn-primary" data-nav>
+          <i data-lucide="home"></i> Back to Home
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Design Library Page -->
+  <section class="page" id="designs" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Design <span class="text-gradient">Library</span></h1>
+        <p>Pre-made 3D designs ready for instant download or print</p>
+      </div>
+    </div>
+    <div class="designs-layout">
+      <div class="designs-hero">
+        <div class="container">
+          <div class="designs-promo">
+            <div class="promo-content">
+              <span class="promo-badge"><i data-lucide="sparkles"></i> New Designs Weekly</span>
+              <h2>Discover Thousands of Ready-to-Print Designs</h2>
+              <p>From functional parts to artistic sculptures, find the perfect design for your next project.</p>
+              <div class="promo-actions">
+                <button class="btn btn-primary btn-lg" id="browseAllDesigns">
+                  <i data-lucide="grid-3x3"></i> Browse All
+                </button>
+                <button class="btn btn-secondary btn-lg" id="submitDesign">
+                  <i data-lucide="upload"></i> Sell Your Design
+                </button>
+              </div>
+            </div>
+            <div class="promo-visual">
+              <canvas id="designCanvas"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Featured <span class="text-gradient">Designs</span></h2>
+            <div class="designs-filter">
+              <select id="designCategory">
+                <option value="all">All Categories</option>
+                <option value="functional">Functional</option>
+                <option value="artistic">Artistic</option>
+                <option value="gaming">Gaming</option>
+                <option value="home">Home & Decor</option>
+                <option value="jewelry">Jewelry</option>
+              </select>
+            </div>
+          </div>
+          <div class="designs-grid" id="designsGrid"></div>
+        </div>
+      </div>
+
+      <div class="section designs-trending">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Trending <span class="text-gradient">This Week</span></h2>
+          </div>
+          <div class="trending-slider" id="trendingSlider">
+            <div class="trending-track" id="trendingTrack"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Designers -->
+      <div class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Top <span class="text-gradient">Designers</span></h2>
+          </div>
+          <div class="designers-grid" id="designersGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design Detail Modal -->
+    <div class="modal" id="designModal">
+      <div class="modal-content design-modal-content">
+        <button class="modal-close" onclick="closeDesignModal()"><i data-lucide="x"></i></button>
+        <div class="design-modal-body">
+          <div class="design-modal-preview">
+            <canvas id="designModalCanvas"></canvas>
+          </div>
+          <div class="design-modal-info">
+            <span class="design-category-tag" id="modalDesignCategory">Functional</span>
+            <h2 id="modalDesignTitle">Design Title</h2>
+            <div class="design-author">
+              <div class="author-avatar">
+                <img id="modalAuthorAvatar" src="https://picsum.photos/40/40?random=1" alt="Author" />
+              </div>
+              <div class="author-info">
+                <span class="author-name" id="modalAuthorName">Designer Name</span>
+                <span class="author-rating"><i data-lucide="star"></i> 4.8 (124 reviews)</span>
+              </div>
+            </div>
+            <p class="design-description" id="modalDesignDesc">Description of the design...</p>
+            <div class="design-stats-grid">
+              <div class="design-stat">
+                <i data-lucide="download"></i>
+                <span id="modalDownloads">1,234</span> downloads
+              </div>
+              <div class="design-stat">
+                <i data-lucide="printer"></i>
+                <span id="modalPrints">856</span> prints
+              </div>
+              <div class="design-stat">
+                <i data-lucide="scale"></i>
+                <span id="modalWeight">25g</span> suggested weight
+              </div>
+            </div>
+            <div class="design-files">
+              <h4>Available Files</h4>
+              <div class="file-formats">
+                <span class="format-badge">.STL</span>
+                <span class="format-badge">.OBJ</span>
+                <span class="format-badge">.3MF</span>
+              </div>
+            </div>
+            <div class="design-pricing">
+              <div class="price-options">
+                <label class="price-option">
+                  <input type="radio" name="license" value="personal" checked />
+                  <div class="option-content">
+                    <span class="option-name">Personal Use</span>
+                    <span class="option-price" id="modalPricePersonal">$4.99</span>
+                  </div>
+                </label>
+                <label class="price-option">
+                  <input type="radio" name="license" value="commercial" />
+                  <div class="option-content">
+                    <span class="option-name">Commercial License</span>
+                    <span class="option-price" id="modalPriceCommercial">$29.99</span>
+                  </div>
+                </label>
+              </div>
+              <button class="btn btn-primary btn-lg btn-full" id="buyDesignBtn">
+                <i data-lucide="shopping-cart"></i> Buy Now
+              </button>
+              <button class="btn btn-secondary btn-full" id="previewPrintBtn">
+                <i data-lucide="eye"></i> Preview in 3D
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Design Modal -->
+    <div class="modal" id="uploadDesignModal">
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeUploadModal()"><i data-lucide="x"></i></button>
+        <h2>Sell Your Design</h2>
+        <p class="modal-subtitle">Share your creations with thousands of makers worldwide</p>
+        <form id="uploadDesignForm">
+          <div class="upload-zone" id="designUploadZone">
+            <input type="file" id="designFileInput" accept=".stl,.obj,.3mf" hidden multiple />
+            <div class="upload-content">
+              <div class="upload-icon">
+                <i data-lucide="upload-cloud"></i>
+              </div>
+              <h4>Drop your design files here</h4>
+              <p>STL, OBJ, or 3MF (up to 50MB)</p>
+            </div>
+            <div class="upload-preview" id="designUploadPreview" hidden>
+              <i data-lucide="file-check"></i>
+              <span id="designFileCount">3 files selected</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Design Title</label>
+            <input type="text" required placeholder="Give your design a catchy name" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select required>
+              <option value="">Select category</option>
+              <option value="functional">Functional Parts</option>
+              <option value="artistic">Artistic Sculptures</option>
+              <option value="gaming">Gaming & Figurines</option>
+              <option value="home">Home & Decor</option>
+              <option value="jewelry">Jewelry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea rows="3" placeholder="Describe your design, its uses, and print settings..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Personal Price ($)</label>
+              <input type="number" min="0.99" step="0.01" placeholder="4.99" />
+            </div>
+            <div class="form-group">
+              <label>Commercial Price ($)</label>
+              <input type="number" min="4.99" step="0.01" placeholder="29.99" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Cover Image</label>
+            <input type="file" accept="image/*" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-full">
+            <i data-lucide="upload"></i> Submit Design
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Material Calculator Page -->
+  <section class="page" id="calculator" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Material <span class="text-gradient">Calculator</span></h1>
+        <p>Estimate material usage and costs for your 3D printing projects</p>
+      </div>
+    </div>
+    <div class="calculator-layout">
+      <div class="calculator-main">
+        <div class="calc-card">
+          <h3><i data-lucide="box"></i> Object Dimensions</h3>
+          <div class="calc-inputs">
+            <div class="calc-input-group">
+              <label>X (mm)</label>
+              <input type="number" id="calcX" value="50" min="1" />
+            </div>
+            <div class="calc-input-group">
+              <label>Y (mm)</label>
+              <input type="number" id="calcY" value="50" min="1" />
+            </div>
+            <div class="calc-input-group">
+              <label>Z (mm)</label>
+              <input type="number" id="calcZ" value="50" min="1" />
+            </div>
+          </div>
+          <div class="shape-presets">
+            <span>Presets:</span>
+            <button class="preset-btn" data-shape="cube">Cube</button>
+            <button class="preset-btn" data-shape="cylinder">Cylinder</button>
+            <button class="preset-btn" data-shape="sphere">Sphere</button>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <h3><i data-lucide="sliders"></i> Print Settings</h3>
+          <div class="calc-settings">
+            <div class="setting-row">
+              <label>Infill Density</label>
+              <div class="setting-control">
+                <input type="range" id="calcInfill" min="0" max="100" value="20" />
+                <span id="calcInfillValue">20%</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <label>Layer Height (mm)</label>
+              <select id="calcLayer">
+                <option value="0.05">0.05mm - Ultra High</option>
+                <option value="0.1">0.1mm - High</option>
+                <option value="0.2" selected>0.2mm - Standard</option>
+                <option value="0.3">0.3mm - Fast</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label>Wall Thickness (mm)</label>
+              <input type="number" id="calcWall" value="0.8" min="0.4" step="0.1" />
+            </div>
+            <div class="setting-row">
+              <label>Material</label>
+              <select id="calcMaterial">
+                <option value="pla" data-price="0.025">PLA ($0.025/g)</option>
+                <option value="petg" data-price="0.030">PETG ($0.030/g)</option>
+                <option value="abs" data-price="0.028">ABS ($0.028/g)</option>
+                <option value="resin" data-price="0.080">UV Resin ($0.080/g)</option>
+                <option value="nylon" data-price="0.045">Nylon ($0.045/g)</option>
+                <option value="tpu" data-price="0.040">TPU ($0.040/g)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label>Nozzle Size (mm)</label>
+              <select id="calcNozzle">
+                <option value="0.4" selected>0.4mm</option>
+                <option value="0.6">0.6mm</option>
+                <option value="0.8">0.8mm</option>
+                <option value="1.0">1.0mm</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card calc-results" id="calcResults">
+          <h3><i data-lucide="calculator"></i> Estimated Results</h3>
+          <div class="results-grid">
+            <div class="result-item">
+              <span class="result-label">Object Volume</span>
+              <span class="result-value" id="resultVolume">125 cm³</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Filament Length</span>
+              <span class="result-value" id="resultLength">~4.5 meters</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Material Weight</span>
+              <span class="result-value" id="resultWeight">~33g</span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">Print Time</span>
+              <span class="result-value" id="resultTime">~2h 45m</span>
+            </div>
+            <div class="result-item highlight">
+              <span class="result-label">Material Cost</span>
+              <span class="result-value" id="resultCost">$0.82</span>
+            </div>
+          </div>
+          <div class="time-breakdown">
+            <h4>Time Breakdown</h4>
+            <div class="time-bar">
+              <div class="time-fill" id="timeFill" style="width: 65%"></div>
+            </div>
+            <div class="time-labels">
+              <span>Printing: <strong id="timePrint">1h 47m</strong></span>
+              <span>Infill: <strong id="timeInfill">35m</strong></span>
+              <span>Walls: <strong id="timeWalls">23m</strong></span>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-full" id="saveCalcBtn">
+            <i data-lucide="bookmark"></i> Save Calculation
+          </button>
+        </div>
+      </div>
+
+      <div class="calculator-sidebar">
+        <div class="calc-card">
+          <h3><i data-lucide="info"></i> Tips</h3>
+          <ul class="tips-list">
+            <li>
+              <i data-lucide="check"></i>
+              Higher infill = stronger parts but uses more material
+            </li>
+            <li>
+              <i data-lucide="check"></i>
+              Thinner layers give smoother finish but take longer
+            </li>
+            <li>
+              <i data-lucide="check"></i>
+              20% infill is usually sufficient for functional parts
+            </li>
+            <li>
+              <i data-lucide="check"></i>
+              Support structures add material and print time
+            </li>
+          </ul>
+        </div>
+
+        <div class="calc-card">
+          <h3><i data-lucide="printer"></i> Slicer Settings</h3>
+          <div class="slicer-presets">
+            <button class="slicer-btn active" data-slicer="standard">Standard</button>
+            <button class="slicer-btn" data-slicer="strong">Strong</button>
+            <button class="slicer-btn" data-slicer="fast">Fast</button>
+            <button class="slicer-btn" data-slicer="detail">Detail</button>
+          </div>
+        </div>
+
+        <div class="calc-card saved-calcs">
+          <h3><i data-lucide="folder"></i> Saved Calculations</h3>
+          <div class="saved-list" id="savedCalcs">
+            <div class="saved-item">
+              <span class="saved-name">Phone Stand</span>
+              <span class="saved-meta">PLA • 42g • $1.05</span>
+            </div>
+            <div class="saved-item">
+              <span class="saved-name">Gear Assembly</span>
+              <span class="saved-meta">PETG • 28g • $0.84</span>
+            </div>
+            <div class="saved-item">
+              <span class="saved-name">Miniature Figure</span>
+              <span class="saved-meta">Resin • 15g • $1.20</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Print Tracking Page -->
+  <section class="page" id="track" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Track Your <span class="text-gradient">Print</span></h1>
+        <p>Real-time monitoring of your 3D printing projects</p>
+      </div>
+    </div>
+    <div class="track-layout">
+      <div class="track-main">
+        <div class="track-card">
+          <div class="track-header">
+            <div class="track-order-info">
+              <span class="track-label">Order</span>
+              <h3>PF-2024-1847</h3>
+            </div>
+            <div class="track-status-badge">
+              <span class="status-dot printing"></span>
+              Printing
+            </div>
+          </div>
+
+          <div class="live-feed">
+            <div class="feed-header">
+              <h4><i data-lucide="video"></i> Live Print Feed</h4>
+              <div class="feed-controls">
+                <button class="feed-btn active" id="feedLive">
+                  <i data-lucide="radio"></i> Live
+                </button>
+                <button class="feed-btn" id="feedTimelapse">
+                  <i data-lucide="clock"></i> Timelapse
+                </button>
+              </div>
+            </div>
+            <div class="feed-viewer">
+              <img id="printLiveImage" src="https://picsum.photos/800/450?random=print1" alt="Live print feed" />
+              <div class="feed-overlay">
+                <div class="overlay-info">
+                  <span class="layer-info">Layer 147 / 312</span>
+                  <span class="time-info">1h 23m remaining</span>
+                </div>
+                <div class="overlay-progress">
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width: 47%"></div>
+                  </div>
+                  <span class="progress-percent">47%</span>
+                </div>
+              </div>
+              <div class="feed-badge live-badge">
+                <span class="live-dot"></span> LIVE
+              </div>
+            </div>
+          </div>
+
+          <div class="print-stats">
+            <div class="print-stat">
+              <i data-lucide="layers"></i>
+              <div class="stat-content">
+                <span class="stat-label">Current Layer</span>
+                <span class="stat-value">147 / 312</span>
+              </div>
+            </div>
+            <div class="print-stat">
+              <i data-lucide="thermometer"></i>
+              <div class="stat-content">
+                <span class="stat-label">Hotend Temp</span>
+                <span class="stat-value">215°C</span>
+              </div>
+            </div>
+            <div class="print-stat">
+              <i data-lucide="flame"></i>
+              <div class="stat-content">
+                <span class="stat-label">Bed Temp</span>
+                <span class="stat-value">60°C</span>
+              </div>
+            </div>
+            <div class="print-stat">
+              <i data-lucide="timer"></i>
+              <div class="stat-content">
+                <span class="stat-label">Time Remaining</span>
+                <span class="stat-value">1h 23m</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <h3><i data-lucide="activity"></i> Print Progress</h3>
+          <div class="progress-timeline">
+            <div class="timeline-item completed">
+              <div class="timeline-icon"><i data-lucide="check"></i></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Order Received</span>
+                <span class="timeline-time">Mar 15, 9:00 AM</span>
+              </div>
+            </div>
+            <div class="timeline-item completed">
+              <div class="timeline-icon"><i data-lucide="check"></i></div>
+              <div class="timeline-content">
+                <span class="timeline-title">File Processed</span>
+                <span class="timeline-time">Mar 15, 9:15 AM</span>
+              </div>
+            </div>
+            <div class="timeline-item completed">
+              <div class="timeline-icon"><i data-lucide="check"></i></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Print Started</span>
+                <span class="timeline-time">Mar 15, 9:30 AM</span>
+              </div>
+            </div>
+            <div class="timeline-item active">
+              <div class="timeline-icon"><i data-lucide="loader"></i></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Currently Printing</span>
+                <span class="timeline-time">Est. completion: 10:53 AM</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon"><i data-lucide="package"></i></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Quality Check</span>
+                <span class="timeline-time">Pending</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon"><i data-lucide="truck"></i></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Shipped</span>
+                <span class="timeline-time">Expected: Mar 18</span>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-icon"><i data-lucide="home"></i></div>
+              <div class="timeline-content">
+                <span class="timeline-title">Delivered</span>
+                <span class="timeline-time">Expected: Mar 19</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="track-sidebar">
+        <div class="track-card">
+          <h3><i data-lucide="package"></i> Your Print</h3>
+          <div class="print-preview">
+            <img src="https://picsum.photos/300/300?random=print2" alt="Print preview" />
+          </div>
+          <div class="print-details">
+            <h4>Custom Phone Stand</h4>
+            <p>Material: PLA White</p>
+            <p>Layer Height: 0.2mm</p>
+            <p>Infill: 20%</p>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <h3><i data-lucide="bell"></i> Notifications</h3>
+          <div class="notification-list">
+            <div class="notification">
+              <i data-lucide="info"></i>
+              <span>Print is progressing normally</span>
+            </div>
+            <div class="notification success">
+              <i data-lucide="check-circle"></i>
+              <span>First layer completed successfully</span>
+            </div>
+            <div class="notification">
+              <i data-lucide="thermometer"></i>
+              <span>Temperature stabilized at 215°C</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="track-card">
+          <h3><i data-lucide="message-circle"></i> Support</h3>
+          <p>Have a question about your print?</p>
+          <button class="btn btn-secondary btn-full">
+            <i data-lucide="message-square"></i> Chat with Us
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog/Tutorials Page -->
+  <section class="page" id="blog" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Blog & <span class="text-gradient">Tutorials</span></h1>
+        <p>3D printing tips, guides, and inspiration from our experts</p>
+      </div>
+    </div>
+    <div class="blog-layout">
+      <div class="blog-hero">
+        <div class="container">
+          <div class="featured-post" id="featuredPost">
+            <img src="https://picsum.photos/1200/600?random=blog1" alt="Featured post" class="featured-image" />
+            <div class="featured-content">
+              <span class="post-category">Guide</span>
+              <h2>The Complete Guide to 3D Printing Materials in 2024</h2>
+              <p>From PLA to specialty composites, learn everything you need to know about choosing the right material for your projects.</p>
+              <div class="post-meta">
+                <img src="https://picsum.photos/40/40?random=author1" alt="Author" />
+                <span>Alex Thompson</span>
+                <span>•</span>
+                <span>March 12, 2024</span>
+                <span>•</span>
+                <span>12 min read</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="container">
+          <div class="blog-categories">
+            <button class="category-pill active" data-category="all">All Posts</button>
+            <button class="category-pill" data-category="tutorials">Tutorials</button>
+            <button class="category-pill" data-category="maintenance">Maintenance</button>
+            <button class="category-pill" data-category="design">Design Tips</button>
+            <button class="category-pill" data-category="news">News</button>
+          </div>
+
+          <div class="blog-grid" id="blogGrid"></div>
+        </div>
+      </div>
+
+      <div class="section newsletter-section">
+        <div class="container">
+          <div class="newsletter-box">
+            <div class="newsletter-content">
+              <h2>Get 3D Printing Tips Weekly</h2>
+              <p>Join 25,000+ makers receiving our best tutorials, guides, and exclusive content.</p>
+            </div>
+            <form class="newsletter-form-inline" id="blogNewsletter">
+              <input type="email" placeholder="Enter your email" required />
+              <button type="submit" class="btn btn-primary btn-lg">
+                Subscribe <i data-lucide="arrow-right"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog Post Modal -->
+    <div class="modal" id="blogModal">
+      <div class="modal-content blog-modal-content">
+        <button class="modal-close" onclick="closeBlogModal()"><i data-lucide="x"></i></button>
+        <article class="blog-post">
+          <header class="post-header">
+            <span class="post-category" id="modalPostCategory">Tutorial</span>
+            <h1 id="modalPostTitle">Post Title</h1>
+            <div class="post-meta">
+              <img src="https://picsum.photos/40/40?random=1" alt="Author" />
+              <span id="modalPostAuthor">Author Name</span>
+              <span>•</span>
+              <span id="modalPostDate">March 15, 2024</span>
+            </div>
+          </header>
+          <div class="post-featured-image">
+            <img id="modalPostImage" src="https://picsum.photos/900/400?random=1" alt="Post image" />
+          </div>
+          <div class="post-content" id="modalPostContent">
+            <p>Post content goes here...</p>
+          </div>
+          <footer class="post-footer">
+            <div class="post-tags">
+              <span class="tag">3D Printing</span>
+              <span class="tag">Tutorial</span>
+              <span class="tag">Beginners</span>
+            </div>
+            <div class="post-actions">
+              <button class="btn btn-secondary">
+                <i data-lucide="share-2"></i> Share
+              </button>
+              <button class="btn btn-primary">
+                <i data-lucide="bookmark"></i> Save
+              </button>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content auth-modal-content">
+      <button class="modal-close" id="loginModalClose"><i data-lucide="x"></i></button>
+      <div class="auth-header">
+        <div class="auth-icon">
+          <i data-lucide="log-in"></i>
+        </div>
+        <h2>Welcome Back</h2>
+        <p>Sign in to your PrintForge account</p>
+      </div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label><i data-lucide="mail"></i> Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label><i data-lucide="lock"></i> Password</label>
+          <div class="password-input">
+            <input type="password" id="loginPassword" required placeholder="Enter your password" />
+            <button type="button" class="toggle-password" id="toggleLoginPassword">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-row-split">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" />
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link" id="forgotPassword">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-full">
+          <i data-lucide="log-in"></i> Sign In
+        </button>
+      </form>
+      <div class="auth-footer">
+        <p>Don't have an account? <button id="switchToRegister">Create one</button></p>
+      </div>
+      <div class="social-login">
+        <div class="divider"><span>or continue with</span></div>
+        <div class="social-btns">
+          <button class="social-btn google">
+            <i data-lucide="chrome"></i> Google
+          </button>
+          <button class="social-btn github">
+            <i data-lucide="github"></i> GitHub
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content auth-modal-content">
+      <button class="modal-close" id="registerModalClose"><i data-lucide="x"></i></button>
+      <div class="auth-header">
+        <div class="auth-icon">
+          <i data-lucide="user-plus"></i>
+        </div>
+        <h2>Create Account</h2>
+        <p>Join PrintForge and start printing</p>
+      </div>
+      <form id="registerForm">
+        <div class="form-row-split">
+          <div class="form-group">
+            <label><i data-lucide="user"></i> First Name</label>
+            <input type="text" id="registerFirstName" required placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label><i data-lucide="user"></i> Last Name</label>
+            <input type="text" id="registerLastName" required placeholder="Doe" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i data-lucide="mail"></i> Email</label>
+          <input type="email" id="registerEmail" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label><i data-lucide="lock"></i> Password</label>
+          <div class="password-input">
+            <input type="password" id="registerPassword" required placeholder="Min 8 characters" minlength="8" />
+            <button type="button" class="toggle-password" id="toggleRegisterPassword">
+              <i data-lucide="eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i data-lucide="lock"></i> Confirm Password</label>
+          <input type="password" id="registerConfirmPassword" required placeholder="Confirm your password" />
+        </div>
+        <label class="checkbox-label terms-label">
+          <input type="checkbox" id="agreeTerms" required />
+          <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg btn-full">
+          <i data-lucide="user-plus"></i> Create Account
+        </button>
+      </form>
+      <div class="auth-footer">
+        <p>Already have an account? <button id="switchToLogin">Sign in</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Dropdown (when logged in) -->
+  <div class="account-dropdown" id="accountDropdown" style="display: none;">
+    <div class="account-header">
+      <img src="https://picsum.photos/60/60?random=user" alt="Profile" id="accountAvatar" />
+      <div class="account-info">
+        <span class="account-name" id="accountName">User Name</span>
+        <span class="account-email" id="accountEmail">user@example.com</span>
+      </div>
+    </div>
+    <div class="account-menu">
+      <a href="#account" class="account-menu-item" data-nav>
+        <i data-lucide="user"></i> My Account
+      </a>
+      <a href="#orders" class="account-menu-item" data-nav>
+        <i data-lucide="package"></i> My Orders
+      </a>
+      <a href="#designs" class="account-menu-item" data-nav>
+        <i data-lucide="folder"></i> My Designs
+      </a>
+      <a href="#saved" class="account-menu-item" data-nav>
+        <i data-lucide="bookmark"></i> Saved Items
+      </a>
+      <a href="#calculator" class="account-menu-item" data-nav>
+        <i data-lucide="calculator"></i> My Calculations
+      </a>
+      <a href="#track" class="account-menu-item" data-nav>
+        <i data-lucide="printer"></i> Print Tracking
+      </a>
+    </div>
+    <div class="account-footer">
+      <button class="btn btn-secondary btn-full" id="logoutBtn">
+        <i data-lucide="log-out"></i> Sign Out
+      </button>
+    </div>
+  </div>
+
+  <!-- My Account Page -->
+  <section class="page" id="account" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>My <span class="text-gradient">Account</span></h1>
+        <p>Manage your profile, preferences, and settings</p>
+      </div>
+    </div>
+    <div class="account-page-layout">
+      <div class="account-sidebar">
+        <div class="account-profile-card">
+          <img src="https://picsum.photos/100/100?random=user" alt="Profile" id="accountPageAvatar" />
+          <h3 id="accountPageName">User Name</h3>
+          <p id="accountPageEmail">user@example.com</p>
+          <span class="member-badge">Premium Member</span>
+        </div>
+        <nav class="account-nav">
+          <a href="#account" class="account-nav-item active" data-nav>
+            <i data-lucide="user"></i> Profile
+          </a>
+          <a href="#orders" class="account-nav-item" data-nav>
+            <i data-lucide="package"></i> Orders
+          </a>
+          <a href="#designs" class="account-nav-item" data-nav>
+            <i data-lucide="folder"></i> My Designs
+          </a>
+          <a href="#saved" class="account-nav-item" data-nav>
+            <i data-lucide="bookmark"></i> Saved
+          </a>
+          <a href="#settings" class="account-nav-item" data-nav>
+            <i data-lucide="settings"></i> Settings
+          </a>
+        </nav>
+      </div>
+      <div class="account-content">
+        <div class="account-section">
+          <h3><i data-lucide="user"></i> Personal Information</h3>
+          <form id="profileForm" class="profile-form">
+            <div class="form-row-split">
+              <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="profileFirstName" value="John" />
+              </div>
+              <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="profileLastName" value="Doe" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="profileEmail" value="john.doe@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="tel" id="profilePhone" value="+1 (555) 123-4567" />
+            </div>
+            <div class="form-group">
+              <label>Company (Optional)</label>
+              <input type="text" id="profileCompany" placeholder="Your company name" />
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="save"></i> Save Changes
+            </button>
+          </form>
+        </div>
+        <div class="account-section">
+          <h3><i data-lucide="map-pin"></i> Default Shipping Address</h3>
+          <form id="addressForm">
+            <div class="form-group">
+              <label>Street Address</label>
+              <input type="text" id="addressStreet" value="123 Maker Street" />
+            </div>
+            <div class="form-row-split">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" id="addressCity" value="San Francisco" />
+              </div>
+              <div class="form-group">
+                <label>State</label>
+                <input type="text" id="addressState" value="CA" />
+              </div>
+            </div>
+            <div class="form-row-split">
+              <div class="form-group">
+                <label>ZIP Code</label>
+                <input type="text" id="addressZip" value="94102" />
+              </div>
+              <div class="form-group">
+                <label>Country</label>
+                <select id="addressCountry">
+                  <option value="US" selected>United States</option>
+                  <option value="CA">Canada</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="DE">Germany</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="save"></i> Update Address
+            </button>
+          </form>
+        </div>
+        <div class="account-section">
+          <h3><i data-lucide="bell"></i> Notification Preferences</h3>
+          <div class="notification-settings">
+            <label class="toggle-setting">
+              <span class="toggle-label">
+                <strong>Email Notifications</strong>
+                <small>Receive updates about your orders via email</small>
+              </span>
+              <input type="checkbox" class="toggle-input" checked />
+            </label>
+            <label class="toggle-setting">
+              <span class="toggle-label">
+                <strong>Marketing Emails</strong>
+                <small>Get notified about new materials and promotions</small>
+              </span>
+              <input type="checkbox" class="toggle-input" />
+            </label>
+            <label class="toggle-setting">
+              <span class="toggle-label">
+                <strong>SMS Notifications</strong>
+                <small>Receive SMS alerts for order updates</small>
+              </span>
+              <input type="checkbox" class="toggle-input" />
+            </label>
+            <label class="toggle-setting">
+              <span class="toggle-label">
+                <strong>Print Ready Alerts</strong>
+                <small>Get notified when your print is completed</small>
+              </span>
+              <input type="checkbox" class="toggle-input" checked />
+            </label>
+          </div>
+        </div>
+        <div class="account-section danger-zone">
+          <h3><i data-lucide="alert-triangle"></i> Danger Zone</h3>
+          <div class="danger-actions">
+            <div class="danger-item">
+              <div>
+                <strong>Delete Account</strong>
+                <small>Permanently delete your account and all data</small>
+              </div>
+              <button class="btn btn-danger">Delete Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- My Orders Page -->
+  <section class="page" id="orders" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>My <span class="text-gradient">Orders</span></h1>
+        <p>Track and manage your print orders</p>
+      </div>
+    </div>
+    <div class="orders-layout">
+      <div class="orders-filters">
+        <button class="order-filter active" data-filter="all">All Orders</button>
+        <button class="order-filter" data-filter="printing">Printing</button>
+        <button class="order-filter" data-filter="shipped">Shipped</button>
+        <button class="order-filter" data-filter="delivered">Delivered</button>
+      </div>
+      <div class="orders-list" id="ordersList">
+        <div class="order-card">
+          <div class="order-header">
+            <div class="order-info">
+              <span class="order-id">Order #PF-2024-1847</span>
+              <span class="order-date">March 15, 2024</span>
+            </div>
+            <span class="order-status printing"><span class="status-dot"></span> Printing</span>
+          </div>
+          <div class="order-items">
+            <div class="order-item">
+              <img src="https://picsum.photos/80/80?random=order1" alt="Item" />
+              <div class="order-item-info">
+                <span class="item-name">Custom Phone Stand</span>
+                <span class="item-details">PLA White • 0.2mm layer</span>
+              </div>
+              <span class="item-price">$24.99</span>
+            </div>
+            <div class="order-item">
+              <img src="https://picsum.photos/80/80?random=order2" alt="Item" />
+              <div class="order-item-info">
+                <span class="item-name">Cable Clips (10-pack)</span>
+                <span class="item-details">PETG Clear • 15% infill</span>
+              </div>
+              <span class="item-price">$12.99</span>
+            </div>
+          </div>
+          <div class="order-footer">
+            <div class="order-total">
+              <span>Total</span>
+              <strong>$37.98</strong>
+            </div>
+            <div class="order-actions">
+              <a href="#track" class="btn btn-secondary btn-sm" data-nav>
+                <i data-lucide="printer"></i> Track
+              </a>
+              <button class="btn btn-primary btn-sm">
+                <i data-lucide="package"></i> Reorder
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-header">
+            <div class="order-info">
+              <span class="order-id">Order #PF-2024-1654</span>
+              <span class="order-date">March 10, 2024</span>
+            </div>
+            <span class="order-status shipped"><span class="status-dot"></span> Shipped</span>
+          </div>
+          <div class="order-items">
+            <div class="order-item">
+              <img src="https://picsum.photos/80/80?random=order3" alt="Item" />
+              <div class="order-item-info">
+                <span class="item-name">Articulated Dragon Mini</span>
+                <span class="item-details">Resin • 0.05mm layer</span>
+              </div>
+              <span class="item-price">$45.99</span>
+            </div>
+          </div>
+          <div class="order-footer">
+            <div class="order-total">
+              <span>Total</span>
+              <strong>$45.99</strong>
+            </div>
+            <div class="order-actions">
+              <span class="tracking-number">
+                <i data-lucide="truck"></i> 1Z999AA10123456784
+              </span>
+              <button class="btn btn-primary btn-sm">
+                <i data-lucide="package"></i> Reorder
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-card">
+          <div class="order-header">
+            <div class="order-info">
+              <span class="order-id">Order #PF-2024-1298</span>
+              <span class="order-date">February 28, 2024</span>
+            </div>
+            <span class="order-status delivered"><span class="status-dot"></span> Delivered</span>
+          </div>
+          <div class="order-items">
+            <div class="order-item">
+              <img src="https://picsum.photos/80/80?random=order4" alt="Item" />
+              <div class="order-item-info">
+                <span class="item-name">Ender 3 Nozzle Kit</span>
+                <span class="item-details">Brass • 0.4mm (5-pack)</span>
+              </div>
+              <span class="item-price">$19.99</span>
+            </div>
+          </div>
+          <div class="order-footer">
+            <div class="order-total">
+              <span>Total</span>
+              <strong>$19.99</strong>
+            </div>
+            <div class="order-actions">
+              <button class="btn btn-secondary btn-sm">
+                <i data-lucide="message-square"></i> Review
+              </button>
+              <button class="btn btn-primary btn-sm">
+                <i data-lucide="package"></i> Reorder
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saved Items Page -->
+  <section class="page" id="saved" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Saved <span class="text-gradient">Items</span></h1>
+        <p>Your bookmarked designs and products</p>
+      </div>
+    </div>
+    <div class="saved-layout">
+      <div class="saved-tabs">
+        <button class="saved-tab active" data-tab="designs"><i data-lucide="folder"></i> Designs</button>
+        <button class="saved-tab" data-tab="products"><i data-lucide="shopping-bag"></i> Products</button>
+        <button class="saved-tab" data-tab="calculations"><i data-lucide="calculator"></i> Calculations</button>
+      </div>
+      <div class="saved-content">
+        <div class="saved-section active" id="savedDesigns">
+          <div class="saved-grid">
+            <div class="saved-item">
+              <img src="https://picsum.photos/200/200?random=save1" alt="Design" />
+              <div class="saved-item-info">
+                <h4>Geometric Planter</h4>
+                <span class="saved-author">by Sarah Green</span>
+                <span class="saved-price">$3.49</span>
+              </div>
+              <div class="saved-item-actions">
+                <button class="btn btn-primary btn-sm"><i data-lucide="shopping-cart"></i> Buy</button>
+                <button class="btn btn-icon"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+            <div class="saved-item">
+              <img src="https://picsum.photos/200/200?random=save2" alt="Design" />
+              <div class="saved-item-info">
+                <h4>Mech Warrior Miniature</h4>
+                <span class="saved-author">by Alex Storm</span>
+                <span class="saved-price">$5.99</span>
+              </div>
+              <div class="saved-item-actions">
+                <button class="btn btn-primary btn-sm"><i data-lucide="shopping-cart"></i> Buy</button>
+                <button class="btn btn-icon"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+            <div class="saved-item">
+              <img src="https://picsum.photos/200/200?random=save3" alt="Design" />
+              <div class="saved-item-info">
+                <h4>Vintage Ring Set</h4>
+                <span class="saved-author">by Nina Rose</span>
+                <span class="saved-price">$8.99</span>
+              </div>
+              <div class="saved-item-actions">
+                <button class="btn btn-primary btn-sm"><i data-lucide="shopping-cart"></i> Buy</button>
+                <button class="btn btn-icon"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="saved-section" id="savedProducts">
+          <div class="saved-grid">
+            <div class="saved-item">
+              <img src="https://picsum.photos/200/200?random=prod1" alt="Product" />
+              <div class="saved-item-info">
+                <h4>PLA Silk Gold</h4>
+                <span class="saved-category">Filament</span>
+                <span class="saved-price">$34.99</span>
+              </div>
+              <div class="saved-item-actions">
+                <button class="btn btn-primary btn-sm"><i data-lucide="shopping-cart"></i> Add</button>
+                <button class="btn btn-icon"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+            <div class="saved-item">
+              <img src="https://picsum.photos/200/200?random=prod2" alt="Product" />
+              <div class="saved-item-info">
+                <h4>Auto Bed Leveling Sensor</h4>
+                <span class="saved-category">Upgrades</span>
+                <span class="saved-price">$39.99</span>
+              </div>
+              <div class="saved-item-actions">
+                <button class="btn btn-primary btn-sm"><i data-lucide="shopping-cart"></i> Add</button>
+                <button class="btn btn-icon"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="saved-section" id="savedCalculations">
+          <div class="saved-calc-list">
+            <div class="saved-calc-item">
+              <div class="calc-icon"><i data-lucide="box"></i></div>
+              <div class="calc-info">
+                <h4>Phone Stand</h4>
+                <span>PLA • 42g • $1.05 • Mar 12, 2024</span>
+              </div>
+              <div class="calc-actions">
+                <button class="btn btn-secondary btn-sm"><i data-lucide="copy"></i> Use</button>
+                <button class="btn btn-icon"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+            <div class="saved-calc-item">
+              <div class="calc-icon"><i data-lucide="box"></i></div>
+              <div class="calc-info">
+                <h4>Gear Assembly</h4>
+                <span>PETG • 28g • $0.84 • Mar 8, 2024</span>
+              </div>
+              <div class="calc-actions">
+                <button class="btn btn-secondary btn-sm"><i data-lucide="copy"></i> Use</button>
+                <button class="btn btn-icon"><i data-lucide="x"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings Page -->
+  <section class="page" id="settings" data-page>
+    <div class="page-header">
+      <div class="container">
+        <h1>Account <span class="text-gradient">Settings</span></h1>
+        <p>Manage your account preferences and security</p>
+      </div>
+    </div>
+    <div class="settings-layout">
+      <div class="settings-section">
+        <h3><i data-lucide="lock"></i> Change Password</h3>
+        <form id="passwordForm">
+          <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" required />
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" required minlength="8" />
+          </div>
+          <div class="form-group">
+            <label>Confirm New Password</label>
+            <input type="password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="save"></i> Update Password
+          </button>
+        </form>
+      </div>
+      <div class="settings-section">
+        <h3><i data-lucide="credit-card"></i> Payment Methods</h3>
+        <div class="payment-cards">
+          <div class="payment-card-item">
+            <div class="card-icon"><i data-lucide="credit-card"></i></div>
+            <div class="card-info">
+              <span class="card-number">**** **** **** 4242</span>
+              <span class="card-expiry">Expires 12/25</span>
+            </div>
+            <span class="card-badge">Default</span>
+          </div>
+          <div class="payment-card-item">
+            <div class="card-icon"><i data-lucide="credit-card"></i></div>
+            <div class="card-info">
+              <span class="card-number">**** **** **** 5555</span>
+              <span class="card-expiry">Expires 03/26</span>
+            </div>
+            <button class="btn btn-sm btn-secondary">Set Default</button>
+          </div>
+        </div>
+        <button class="btn btn-secondary">
+          <i data-lucide="plus"></i> Add Payment Method
+        </button>
+      </div>
+      <div class="settings-section">
+        <h3><i data-lucide="globe"></i> Language & Region</h3>
+        <div class="form-group">
+          <label>Language</label>
+          <select>
+            <option value="en" selected>English (US)</option>
+            <option value="en-uk">English (UK)</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Currency</label>
+          <select>
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Measurement Units</label>
+          <select>
+            <option value="mm" selected>Metric (mm/cm)</option>
+            <option value="inch">Imperial (in)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo" data-nav>
+            <div class="logo-icon"><i data-lucide="box"></i></div>
+            <span>PrintForge</span>
+          </a>
+          <p>Premium 3D printing services for makers, engineers, and creators worldwide.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i data-lucide="youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Shop</h4>
+          <a href="#shop" data-nav>All Products</a>
+          <a href="#shop" data-nav>Filaments</a>
+          <a href="#shop" data-nav>Resins</a>
+          <a href="#tools" data-nav>Tools</a>
+        </div>
+        <div class="footer-links">
+          <h4>Services</h4>
+          <a href="#custom" data-nav>Custom Printing</a>
+          <a href="#parts" data-nav>Missing Parts</a>
+          <a href="#custom" data-nav>Bulk Orders</a>
+          <a href="#custom" data-nav>Design Services</a>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Shipping Info</a>
+          <a href="#">Returns</a>
+          <a href="#">Contact Us</a>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p>Get the latest on new materials and services.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" required />
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="send"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 PrintForge. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
